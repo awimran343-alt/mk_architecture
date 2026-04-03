@@ -1,0 +1,19 @@
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="signup()">Signup</button>
+
+<script>
+function signup(){
+    fetch("/signup",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: username.value,
+            password: password.value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>alert(data.message));
+}
+</script>

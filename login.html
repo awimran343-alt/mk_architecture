@@ -1,0 +1,29 @@
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<script>
+function login(){
+    fetch("/login", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: username.value,
+            password: password.value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.role==="admin"){
+            localStorage.setItem("admin","true");
+            location="/admin/admin.html";
+        }else if(data.role==="user"){
+            localStorage.setItem("user",data.username);
+            location="upload.html";
+        }else{
+            alert("Wrong login");
+        }
+    });
+}
+</script>

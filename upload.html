@@ -1,0 +1,27 @@
+<h2>Upload Project</h2>
+
+<input id="title" placeholder="Title">
+<input id="type" placeholder="2D or 3D">
+<input id="img" placeholder="Image URL">
+
+<button onclick="upload()">Upload</button>
+
+<script>
+if(!localStorage.getItem("user")){
+    location="login.html";
+}
+
+function upload(){
+    fetch("/upload-project",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            title:title.value,
+            type:type.value,
+            img:img.value,
+            user:localStorage.getItem("user")
+        })
+    })
+    .then(()=>alert("Uploaded"));
+}
+</script>
